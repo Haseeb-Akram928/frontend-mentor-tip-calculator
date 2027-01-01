@@ -91,23 +91,6 @@ select {
 }
 
 /* General */
-.flex {
-  display: flex;
-  gap: var(--gap, 1rem);
-}
-
-.bg-dark-green {
-  background-color: hsl(var(--clr-dark-green));
-}
-
-.bg-medium-green {
-  background-color: hsl(var(--clr-medium-green));
-}
-
-.bg-light-green {
-  background-color: hsl(var(--clr-light-green));
-}
-
 .color-grey-500 {
   color: hsl(var(--clr-grey-500));
 }
@@ -122,18 +105,6 @@ select {
 .container {
   display: flex;
   gap: var(--spacing-600);
-}
-
-.letter-spacing-1 {
-  letter-spacing: -1px;
-}
-
-.letter-spacing-2 {
-  letter-spacing: -0.67px;
-}
-
-.letter-spacing-3 {
-  letter-spacing: 0px;
 }
 
 .uppercase {
@@ -200,23 +171,12 @@ input[type="number"]::-webkit-inner-spin-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-100);
 }
 
 .error-text {
   margin-bottom: var(--spacing-100);
   color: hsl(var(--clr-orange-400));
-}
-
-input[type="number"] {
-  -webkit-appearance: textfield;
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 
 .input-field {
@@ -256,7 +216,6 @@ input[type="number"]::-webkit-inner-spin-button {
   color: hsl(var(--clr-white));
   background-color: hsl(var(--clr-green-900));
   border: none;
-  outline: none;
   text-align: center;
   border-radius: 5px;
   font-weight: 600;
@@ -277,6 +236,7 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 .special {
+  width: 100%;
   padding: 4px;
   background-color: hsl(var(--clr-grey-50));
   color: hsl(var(--clr-grey-550));
@@ -303,6 +263,7 @@ input[type="number"]::-webkit-inner-spin-button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--spacing-400);
 }
 
 .amount {
@@ -383,6 +344,10 @@ input[type="number"]::-webkit-inner-spin-button {
   outline: none;
 }
 
+.tip-percentage-input.error {
+  border-color: hsl(var(--clr-orange-400));
+}
+
 /* Tip Calculator Responsive */
 @media (max-width: 810px) {
   .tip-amount {
@@ -393,5 +358,30 @@ input[type="number"]::-webkit-inner-spin-button {
 @media (max-width: 780px) {
   .container {
     flex-direction: column;
+  }
+
+  /* A long amount moves below its label instead of widening the page */
+  .tip-amount {
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-200);
+  }
+
+  .actual-tip-amount {
+    margin-left: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 450px) {
+  .wrapper {
+    padding: var(--spacing-300);
+  }
+
+  .display-container {
+    padding: var(--spacing-300) 1.25rem;
+  }
+
+  .actual-tip-amount {
+    font-size: 2rem;
   }
 }

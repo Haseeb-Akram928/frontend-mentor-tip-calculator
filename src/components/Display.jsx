@@ -2,13 +2,11 @@ export default function Display({
   tipPerPerson,
   billPerPerson,
   onReset,
-  people,
-  bill,
+  canReset,
 }) {
-  console.log(tipPerPerson, billPerPerson);
   return (
     <div className="display-container">
-      <div className="amount">
+      <div className="amount" role="status">
         <div className="tip-amount">
           <div className="tip-amount-text">
             <p className="tip-total">Tip Amount</p>
@@ -30,11 +28,10 @@ export default function Display({
         </div>
       </div>
       <button
-        className={`btn uppercase ${
-          bill <= 0 || people <= 0 ? "disabled" : ""
-        }`}
+        type="button"
+        className={`btn uppercase ${canReset ? "" : "disabled"}`}
         onClick={onReset}
-        disabled={bill <= 0 || people <= 0}
+        disabled={!canReset}
       >
         Reset
       </button>
