@@ -154,4 +154,17 @@ describe("resetting", () => {
     expect(screen.getByLabelText("Number of People")).toHaveDisplayValue("");
     expect(screen.getByRole("button", { name: "Custom" })).toBeInTheDocument();
   });
+
+  it("replaces the fields, so that invalid text does not stay in them", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const bill = screen.getByLabelText("Bill");
+
+    await user.type(screen.getByLabelText("Number of People"), "2");
+    await user.click(screen.getByRole("button", { name: "Reset" }));
+
+    // jsdom cannot hold text like "1-2" in a number field as browsers do
+    expect(bill).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Bill")).toHaveDisplayValue("");
+  });
 });

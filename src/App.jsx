@@ -10,6 +10,7 @@ function App() {
   const [numOfPeople, setNumOfPeople] = useState("");
   const [tipPercentage, setTipPercentage] = useState("");
   const [customSelected, setCustomSelected] = useState(false);
+  const [resetCount, setResetCount] = useState(0);
 
   const errors = getInputErrors(billAmount, tipPercentage, numOfPeople);
   const { tipPerPerson, billPerPerson } = calculateTip(
@@ -30,6 +31,9 @@ function App() {
     setNumOfPeople("");
     setTipPercentage("");
     setCustomSelected(false);
+    // Number fields report invalid text such as "1-2" as an empty value, so
+    // React would leave that text in place. A new key gives empty fields.
+    setResetCount((count) => count + 1);
   }
 
   return (
@@ -38,6 +42,7 @@ function App() {
       <div className="wrapper">
         <div className="container">
           <Input
+            key={resetCount}
             billAmount={billAmount}
             setBillAmount={setBillAmount}
             numOfPeople={numOfPeople}
