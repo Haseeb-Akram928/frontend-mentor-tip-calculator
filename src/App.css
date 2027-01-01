@@ -200,6 +200,7 @@ input[type="number"]::-webkit-inner-spin-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--spacing-100);
 }
 
 .error-text {
@@ -380,6 +381,10 @@ input[type="number"]::-webkit-inner-spin-button {
   border: 2px solid hsl(var(--clr-green-400));
   background-color: hsl(var(--clr-white));
   outline: none;
+}
+
+.tip-percentage-input.error {
+  border-color: hsl(var(--clr-orange-400));
 }
 
 /* Tip Calculator Responsive */

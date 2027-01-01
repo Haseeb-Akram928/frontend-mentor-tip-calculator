@@ -1,5 +1,16 @@
 import dollarIcon from "../images/icon-dollar.svg";
 import personIcon from "../images/icon-person.svg";
+
+function ErrorText({ id, message }) {
+  if (!message) return null;
+
+  return (
+    <p id={id} className="error-text" role="alert">
+      {message}
+    </p>
+  );
+}
+
 export default function Input({
   billAmount,
   setBillAmount,
@@ -9,18 +20,26 @@ export default function Input({
   setCustomSelected,
   tipPercentage,
   setTipPercentage,
+  errors,
 }) {
   return (
     <div className="form">
       <div className="input-container">
-        <label htmlFor="bill" className="color-grey-500">
-          Bill
-        </label>
-        <div className="bill-wrapper">
+        <div className="bill-text">
+          <label htmlFor="bill" className="color-grey-500">
+            Bill
+          </label>
+          <ErrorText id="bill-error" message={errors.bill} />
+        </div>
+        <div className={`bill-wrapper ${errors.bill ? "error" : ""}`}>
           <img src={dollarIcon} alt="" className="icon" />
           <input
             type="number"
             id="bill"
+            min="0"
+            step="any"
+            aria-invalid={Boolean(errors.bill)}
+            aria-describedby={errors.bill ? "bill-error" : undefined}
             className="input-field"
             placeholder="0"
             value={billAmount}
@@ -30,7 +49,10 @@ export default function Input({
       </div>
 
       <div className="select-tips color-grey-500">
-        <p id="tip-label">Select Tip %</p>
+        <div className="bill-text">
+          <p id="tip-label">Select Tip %</p>
+          <ErrorText id="tip-error" message={errors.tip} />
+        </div>
         <div className="tips" role="group" aria-labelledby="tip-label">
           {[5, 10, 15, 25, 50].map((percent) => (
             <button
@@ -52,9 +74,13 @@ export default function Input({
             {customSelected ? (
               <input
                 type="number"
+                min="0"
+                step="any"
                 aria-label="Custom tip %"
+                aria-invalid={Boolean(errors.tip)}
+                aria-describedby={errors.tip ? "tip-error" : undefined}
                 autoFocus
-                className="tip-percentage-input"
+                className={`tip-percentage-input ${errors.tip ? "error" : ""}`}
                 value={tipPercentage}
                 onChange={(e) => setTipPercentage(e.target.value)}
               />
@@ -79,19 +105,16 @@ export default function Input({
           <label htmlFor="numberofpeople" className="color-grey-500">
             Number of People
           </label>
-          {parseFloat(numOfPeople) === 0 && (
-            <p className="error-text">Can't by zero</p>
-          )}
+          <ErrorText id="people-error" message={errors.people} />
         </div>
-        <div
-          className={`bill-wrapper ${
-            parseFloat(numOfPeople) === 0 ? "error" : ""
-          }`}
-        >
+        <div className={`bill-wrapper ${errors.people ? "error" : ""}`}>
           <img src={personIcon} alt="" className="icon" />
           <input
             type="number"
             id="numberofpeople"
+            min="1"
+            aria-invalid={Boolean(errors.people)}
+            aria-describedby={errors.people ? "people-error" : undefined}
             className="input-field"
             placeholder="0"
             value={numOfPeople}

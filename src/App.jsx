@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Input from "./components/Input";
 import Display from "./components/Display";
-import { calculateTip } from "./calculateTip";
+import { calculateTip, getInputErrors } from "./calculateTip";
 import "./App.css";
 
 function App() {
@@ -11,6 +11,7 @@ function App() {
   const [tipPercentage, setTipPercentage] = useState("");
   const [customSelected, setCustomSelected] = useState(false);
 
+  const errors = getInputErrors(billAmount, tipPercentage, numOfPeople);
   const { tipPerPerson, billPerPerson } = calculateTip(
     billAmount,
     tipPercentage,
@@ -45,6 +46,7 @@ function App() {
             setCustomSelected={setCustomSelected}
             tipPercentage={tipPercentage}
             setTipPercentage={setTipPercentage}
+            errors={errors}
           />
           <Display
             tipPerPerson={tipPerPerson}

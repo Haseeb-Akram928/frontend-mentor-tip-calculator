@@ -62,6 +62,63 @@ describe("calculating the tip", () => {
   });
 });
 
+describe("invalid values", () => {
+  async function fillIn(user, { bill, tip, people }) {
+    await user.type(screen.getByLabelText("Bill"), bill);
+    await user.click(screen.getByRole("button", { name: "Custom" }));
+    await user.keyboard(tip);
+    await user.type(screen.getByLabelText("Number of People"), people);
+  }
+
+  it.each([
+    ["Bill", "Can't be negative", { bill: "-100", tip: "10", people: "4" }],
+    [
+      "Custom tip %",
+      "Can't be negative",
+      { bill: "100", tip: "-10", people: "4" },
+    ],
+    [
+      "Number of People",
+      "Can't be negative",
+      { bill: "100", tip: "10", people: "-4" },
+    ],
+    [
+      "Number of People",
+      "Can't be zero",
+      { bill: "100", tip: "10", people: "0" },
+    ],
+    [
+      "Number of People",
+      "Whole numbers only",
+      { bill: "100", tip: "10", people: "2.5" },
+    ],
+  ])("explains the mistake in %s: %s", async (label, message, values) => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await fillIn(user, values);
+
+    const field = screen.getByLabelText(label);
+    expect(field).toBeInvalid();
+    expect(field).toHaveAccessibleDescription(message);
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(shownAmounts()).toEqual(["$0.00", "$0.00"]);
+  });
+
+  it("shows no message for valid values", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await fillIn(user, { bill: "100.50", tip: "0", people: "1" });
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    for (const field of screen.getAllByRole("spinbutton")) {
+      expect(field).toBeValid();
+    }
+    expect(shownAmounts()).toEqual(["$0.00", "$100.50"]);
+  });
+});
+
 describe("resetting", () => {
   it("is disabled while there is nothing to reset", () => {
     render(<App />);
