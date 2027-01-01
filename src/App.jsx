@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Input from "./components/Input";
 import Display from "./components/Display";
+import { calculateTip } from "./calculateTip";
 import "./App.css";
 
 function App() {
@@ -10,20 +11,11 @@ function App() {
   const [tipPercentage, setTipPercentage] = useState("");
   const [customSelected, setCustomSelected] = useState(false);
 
-  // converting strings to numbers safely
-  const bill = parseFloat(billAmount) || 0;
-  const people = parseInt(numOfPeople) || 0;
-  const tipPercent = parseFloat(tipPercentage) || 0;
-
-  let tipPerPerson = 0;
-  let billPerPerson = 0;
-
-  if (bill > 0 && people > 0) {
-    const totalTip = (bill * tipPercent) / 100;
-    tipPerPerson = totalTip / people;
-    const totalWithTip = bill + totalTip;
-    billPerPerson = totalWithTip / people;
-  }
+  const { tipPerPerson, billPerPerson } = calculateTip(
+    billAmount,
+    tipPercentage,
+    numOfPeople
+  );
 
   // Something to reset as soon as any field was used
   const canReset =
