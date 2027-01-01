@@ -25,6 +25,13 @@ function App() {
     billPerPerson = totalWithTip / people;
   }
 
+  // Something to reset as soon as any field was used
+  const canReset =
+    billAmount !== "" ||
+    numOfPeople !== "" ||
+    tipPercentage !== "" ||
+    customSelected;
+
   function handleReset() {
     setBillAmount("");
     setNumOfPeople("");
@@ -51,8 +58,7 @@ function App() {
             tipPerPerson={tipPerPerson}
             billPerPerson={billPerPerson}
             onReset={handleReset}
-            bill={bill}
-            people={people}
+            canReset={canReset}
           />
         </div>
       </div>

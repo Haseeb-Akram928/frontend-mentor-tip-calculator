@@ -27,3 +27,40 @@ describe("calculating the tip", () => {
     expect(shownAmounts()).toEqual(["$4.28", "$32.79"]);
   });
 });
+
+describe("resetting", () => {
+  it("is disabled while there is nothing to reset", () => {
+    render(<App />);
+
+    expect(screen.getByRole("button", { name: "Reset" })).toBeDisabled();
+  });
+
+  it.each([
+    ["the bill", (user) => user.type(screen.getByLabelText("Bill"), "20")],
+    [
+      "the number of people",
+      (user) => user.type(screen.getByLabelText("Number of People"), "2"),
+    ],
+    [
+      "a preset tip",
+      (user) => user.click(screen.getByRole("button", { name: "10%" })),
+    ],
+    [
+      "the custom tip field",
+      (user) => user.click(screen.getByRole("button", { name: "Custom" })),
+    ],
+  ])("is possible when only %s was used", async (_, useField) => {
+    const user = userEvent.setup();
+    render(<App />);
+    const resetButton = screen.getByRole("button", { name: "Reset" });
+
+    await useField(user);
+    expect(resetButton).toBeEnabled();
+
+    await user.click(resetButton);
+    expect(resetButton).toBeDisabled();
+    expect(screen.getByLabelText("Bill")).toHaveDisplayValue("");
+    expect(screen.getByLabelText("Number of People")).toHaveDisplayValue("");
+    expect(screen.getByRole("button", { name: "Custom" })).toBeInTheDocument();
+  });
+});

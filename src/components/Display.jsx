@@ -2,8 +2,7 @@ export default function Display({
   tipPerPerson,
   billPerPerson,
   onReset,
-  people,
-  bill,
+  canReset,
 }) {
   return (
     <div className="display-container">
@@ -29,11 +28,10 @@ export default function Display({
         </div>
       </div>
       <button
-        className={`btn uppercase ${
-          bill <= 0 || people <= 0 ? "disabled" : ""
-        }`}
+        type="button"
+        className={`btn uppercase ${canReset ? "" : "disabled"}`}
         onClick={onReset}
-        disabled={bill <= 0 || people <= 0}
+        disabled={!canReset}
       >
         Reset
       </button>
