@@ -80,7 +80,7 @@ frontend-mentor-tip-calculator/
 
 ## 🚀 Getting Started
 
-You need [Node.js](https://nodejs.org/) 24.15 or newer.
+You need [Node.js](https://nodejs.org/) 24 (24.15 or newer).
 
 1. Clone this repo
 
