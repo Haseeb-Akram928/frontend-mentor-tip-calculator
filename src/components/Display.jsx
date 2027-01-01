@@ -5,7 +5,6 @@ export default function Display({
   people,
   bill,
 }) {
-  console.log(tipPerPerson, billPerPerson);
   return (
     <div className="display-container">
       <div className="amount">

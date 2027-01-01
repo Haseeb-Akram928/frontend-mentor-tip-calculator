@@ -5,7 +5,6 @@ export default function Input({
   setBillAmount,
   numOfPeople,
   setNumOfPeople,
-  setCustomTip,
   customSelected,
   setCustomSelected,
   tipPercentage,
@@ -52,10 +51,8 @@ export default function Input({
               <input
                 type="number"
                 className="tip-percentage-input"
-                onChange={(e) => {
-                  setCustomTip(e.target.value);
-                  setTipPercentage(e.target.value);
-                }}
+                value={tipPercentage}
+                onChange={(e) => setTipPercentage(e.target.value)}
               />
             ) : (
               <button

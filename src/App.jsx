@@ -7,7 +7,6 @@ import "./App.css";
 function App() {
   const [billAmount, setBillAmount] = useState("");
   const [numOfPeople, setNumOfPeople] = useState("");
-  const [customTip, setCustomTip] = useState("");
   const [tipPercentage, setTipPercentage] = useState("");
   const [customSelected, setCustomSelected] = useState(false);
 
@@ -29,7 +28,6 @@ function App() {
   function handleReset() {
     setBillAmount("");
     setNumOfPeople("");
-    setCustomTip("");
     setTipPercentage("");
     setCustomSelected(false);
   }
@@ -44,7 +42,6 @@ function App() {
             setBillAmount={setBillAmount}
             numOfPeople={numOfPeople}
             setNumOfPeople={setNumOfPeople}
-            setCustomTip={setCustomTip}
             customSelected={customSelected}
             setCustomSelected={setCustomSelected}
             tipPercentage={tipPercentage}
