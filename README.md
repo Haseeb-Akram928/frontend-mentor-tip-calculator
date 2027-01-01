@@ -3,6 +3,8 @@
 This is a solution to the [Frontend Mentor Tip Calculator challenge](https://www.frontendmentor.io/challenges/tip-calculator-app-ugJNGbJUX).  
 Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
+**[Open the live app](https://haseeb-akram928.github.io/frontend-mentor-tip-calculator/)**
+
 ---
 
 ## 🚀 Overview
@@ -112,6 +114,8 @@ You need [Node.js](https://nodejs.org/) 24 (24.15 or newer).
 | `npm run preview` | Serves the production build locally     |
 | `npm run lint`    | Checks the code with ESLint             |
 | `npm test`        | Runs the tests with Vitest              |
+
+Every push to `main` is checked, built and published to GitHub Pages.
 
 ---
 
