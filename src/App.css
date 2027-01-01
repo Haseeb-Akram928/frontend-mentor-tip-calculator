@@ -236,6 +236,7 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 .special {
+  width: 100%;
   padding: 4px;
   background-color: hsl(var(--clr-grey-50));
   color: hsl(var(--clr-grey-550));
@@ -356,5 +357,30 @@ input[type="number"]::-webkit-inner-spin-button {
 @media (max-width: 780px) {
   .container {
     flex-direction: column;
+  }
+
+  /* A long amount moves below its label instead of widening the page */
+  .tip-amount {
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-200);
+  }
+
+  .actual-tip-amount {
+    margin-left: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 450px) {
+  .wrapper {
+    padding: var(--spacing-300);
+  }
+
+  .display-container {
+    padding: var(--spacing-300) 1.25rem;
+  }
+
+  .actual-tip-amount {
+    font-size: 2rem;
   }
 }
