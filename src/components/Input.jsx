@@ -17,7 +17,7 @@ export default function Input({
           Bill
         </label>
         <div className="bill-wrapper">
-          <img src={dollarIcon} alt="dollar icon" className="icon" />
+          <img src={dollarIcon} alt="" className="icon" />
           <input
             type="number"
             id="bill"
@@ -30,10 +30,12 @@ export default function Input({
       </div>
 
       <div className="select-tips color-grey-500">
-        <p>Select Tip %</p>
-        <div className="tips">
+        <p id="tip-label">Select Tip %</p>
+        <div className="tips" role="group" aria-labelledby="tip-label">
           {[5, 10, 15, 25, 50].map((percent) => (
             <button
+              type="button"
+              aria-pressed={percent === tipPercentage}
               className={`tip-percentage ${
                 percent === tipPercentage ? "selected" : ""
               }`}
@@ -50,15 +52,15 @@ export default function Input({
             {customSelected ? (
               <input
                 type="number"
+                aria-label="Custom tip %"
+                autoFocus
                 className="tip-percentage-input"
                 value={tipPercentage}
                 onChange={(e) => setTipPercentage(e.target.value)}
               />
             ) : (
               <button
-                style={{
-                  display: "inline-block",
-                }}
+                type="button"
                 className="tip-percentage special"
                 onClick={() => {
                   setCustomSelected(true);
@@ -86,7 +88,7 @@ export default function Input({
             parseFloat(numOfPeople) === 0 ? "error" : ""
           }`}
         >
-          <img src={personIcon} alt="person icon" className="icon" />
+          <img src={personIcon} alt="" className="icon" />
           <input
             type="number"
             id="numberofpeople"

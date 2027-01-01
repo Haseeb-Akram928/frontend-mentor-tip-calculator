@@ -26,6 +26,40 @@ describe("calculating the tip", () => {
 
     expect(shownAmounts()).toEqual(["$4.28", "$32.79"]);
   });
+
+  it("splits the bill with a custom tip", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Bill"), "200");
+    await user.type(screen.getByLabelText("Number of People"), "4");
+    await user.click(screen.getByRole("button", { name: "Custom" }));
+    expect(screen.getByLabelText("Custom tip %")).toHaveFocus();
+    await user.keyboard("12.5");
+
+    expect(shownAmounts()).toEqual(["$6.25", "$56.25"]);
+  });
+
+  it("replaces a custom tip with a preset one and shows it as pressed", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: "Custom" }));
+    await user.keyboard("12");
+    await user.click(screen.getByRole("button", { name: "25%" }));
+
+    expect(screen.queryByLabelText("Custom tip %")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { pressed: true })).toHaveTextContent(
+      "25%"
+    );
+  });
+
+  it("announces the amounts", () => {
+    render(<App />);
+
+    expect(screen.getByRole("status")).toHaveTextContent("Tip Amount");
+    expect(screen.getByRole("status")).toHaveTextContent("Total");
+  });
 });
 
 describe("resetting", () => {

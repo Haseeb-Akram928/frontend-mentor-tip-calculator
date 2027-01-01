@@ -6,7 +6,7 @@ export default function Display({
 }) {
   return (
     <div className="display-container">
-      <div className="amount">
+      <div className="amount" role="status">
         <div className="tip-amount">
           <div className="tip-amount-text">
             <p className="tip-total">Tip Amount</p>
