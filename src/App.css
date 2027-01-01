@@ -91,23 +91,6 @@ select {
 }
 
 /* General */
-.flex {
-  display: flex;
-  gap: var(--gap, 1rem);
-}
-
-.bg-dark-green {
-  background-color: hsl(var(--clr-dark-green));
-}
-
-.bg-medium-green {
-  background-color: hsl(var(--clr-medium-green));
-}
-
-.bg-light-green {
-  background-color: hsl(var(--clr-light-green));
-}
-
 .color-grey-500 {
   color: hsl(var(--clr-grey-500));
 }
@@ -122,18 +105,6 @@ select {
 .container {
   display: flex;
   gap: var(--spacing-600);
-}
-
-.letter-spacing-1 {
-  letter-spacing: -1px;
-}
-
-.letter-spacing-2 {
-  letter-spacing: -0.67px;
-}
-
-.letter-spacing-3 {
-  letter-spacing: 0px;
 }
 
 .uppercase {
@@ -206,18 +177,6 @@ input[type="number"]::-webkit-inner-spin-button {
 .error-text {
   margin-bottom: var(--spacing-100);
   color: hsl(var(--clr-orange-400));
-}
-
-input[type="number"] {
-  -webkit-appearance: textfield;
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 
 .input-field {
